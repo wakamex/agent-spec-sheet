@@ -23,8 +23,13 @@ readers = ["sch", "clanker-analytics", "wakterm"]
 [codex]
 name = "Codex"
 home = "${CODEX_HOME:-~/.codex}"
-sessions = ["sessions/YYYY/MM/DD/rollout-*.jsonl", "archived_sessions/rollout-*.jsonl"]
-format = "JSON Lines; reasoning is encrypted except for summaries some models write. Archiving a conversation moves its file from sessions/ to archived_sessions/."
+sessions = [
+  "sessions/YYYY/MM/DD/rollout-*.jsonl",
+  "sessions/YYYY/MM/DD/rollout-*.jsonl.zst",
+  "archived_sessions/rollout-*.jsonl",
+  "archived_sessions/rollout-*.jsonl.zst",
+]
+format = "JSON Lines; reasoning is encrypted except for summaries some models write. Codex compresses cold rollouts in the background into rollout-*.jsonl.zst, Zstandard-compressed JSON Lines with the same records, and writes a plain .jsonl again when a compressed session is resumed; files ending in .tmp are compressions in progress. Most history is compressed: on this host 1,393 of 1,424 rollouts in sessions/ and all 31 in archived_sessions/. Archiving a conversation moves its file from sessions/ to archived_sessions/."
 readers = ["sch", "clanker-analytics", "wakterm"]
 
 [agy]
