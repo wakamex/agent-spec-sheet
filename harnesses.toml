@@ -29,7 +29,7 @@ sessions = [
   "archived_sessions/rollout-*.jsonl",
   "archived_sessions/rollout-*.jsonl.zst",
 ]
-format = "JSON Lines; reasoning is encrypted except for summaries some models write. Codex compresses cold rollouts in the background into rollout-*.jsonl.zst, Zstandard-compressed JSON Lines with the same records, and writes a plain .jsonl again when a compressed session is resumed; files ending in .tmp are compressions in progress. Most history is compressed: on this host 1,393 of 1,424 rollouts in sessions/ and all 31 in archived_sessions/. Archiving a conversation moves its file from sessions/ to archived_sessions/."
+format = "JSON Lines; reasoning is encrypted except for summaries some models write. Codex compresses rollouts untouched for 7 days in the background into rollout-*.jsonl.zst, Zstandard-compressed JSON Lines with the same records, so a running session is always a plain .jsonl. Resuming a compressed session decompresses it back to the plain .jsonl path and removes the .zst; files ending in .tmp are compressions in progress. Most history is compressed: on this host 1,393 of 1,424 rollouts in sessions/ and all 31 in archived_sessions/. Archiving a conversation moves its file from sessions/ to archived_sessions/."
 readers = ["sch", "clanker-analytics", "wakterm"]
 
 [agy]
