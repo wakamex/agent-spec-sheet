@@ -85,9 +85,10 @@ sessions = [
   "sessions/<URL-encoded working directory>/<id>/chat_history.jsonl",
   "sessions/<URL-encoded working directory>/<id>/summary.json",
   "sessions/<URL-encoded working directory>/<id>/events.jsonl",
+  "agent-host/sessions/<id>/session.sqlite",
 ]
-format = "JSON Lines without timestamps; summary.json has the session's created_at and events.jsonl has ts per turn event. User lines with synthetic_reason are injected reminders. Reasoning lines carry a readable summary next to encrypted_content. Cursor renamed its products Grok Build on 2026-11-30: from 2.0, grok, agent and cursor-agent can all start one program, agent-host, whose --version ends in [unified]. Its guide gives the same sessions/ layout and says its daemon backend also lists and opens Cursor Agent chats, but keeps a session store of its own under daemon/run/<profile>. No session written by agent-host has been read here, so neither store is confirmed for it."
-readers = ["sch"]
+format = "JSON Lines without timestamps; summary.json has the session's created_at and events.jsonl has ts per turn event. User lines with synthetic_reason are injected reminders. Reasoning lines carry a readable summary next to encrypted_content. Cursor renamed its products Grok Build on 2026-11-30: from 2.0, grok, agent and cursor-agent can all start one program, agent-host, whose --version ends in [unified]. agent-host writes each session to agent-host/sessions/<id>/session.sqlite. ItemTable's key agentHost:sessionManifest is JSON whose latestRootBlobIdHex names the root, and cursorDiskKV holds protobuf blobs under agentKv:blob:<hash>: the root lists the turns by hash (field 8), and a turn names its user message and steps and, once settled, how and when it ended. agent-host/projects/<folder>/agent-transcripts/<id>/<id>.jsonl is a plain transcript, rewritten whole on each save, that does not say when a turn ended. active_sessions.json lists each running process with its pid, start time, session and directory."
+readers = ["sch", "wakterm"]
 
 [dsh]
 name = "DeepSeek Harness"
